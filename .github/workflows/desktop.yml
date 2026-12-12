@@ -1,0 +1,54 @@
+# Baut das Desktop-Programm (Electron) für Windows (portable .exe) und Linux (AppImage).
+# - Bei einem Tag wie v1.0.0: die Dateien werden an ein GitHub-Release mit diesem Namen gehängt.
+# - Von Hand (Actions → Desktop-Programm bauen → Run workflow): Dateien nur als Artefakte zum Herunterladen.
+name: Desktop-Programm bauen
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: dist:win
+            files: desktop/dist/*.exe
+          - os: ubuntu-22.04
+            script: dist:linux
+            files: desktop/dist/*.AppImage
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npm run ${{ matrix.script }}
+      - uses: actions/upload-artifact@v5
+        with:
+          name: umbenenner-${{ matrix.os }}
+          path: ${{ matrix.files }}
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*
+          generate_release_notes: true

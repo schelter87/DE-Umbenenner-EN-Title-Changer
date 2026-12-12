@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="auto">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Umbenenner – viele Dateien auf einmal umbenennen | Title Changer</title>
+<meta name="description" content="Kostenloser Datei-Umbenenner: viele Dateien auf einmal umbenennen – mit Jahr, Nummer, eigenem Titel, Suchen &amp; Ersetzen und Vorschau. Jede Zeile auch von Hand änderbar. Im Browser oder als portables Programm für Windows und Linux, ohne Upload. Free bulk file renamer with preview.">
+<meta name="keywords" content="Umbenenner, Dateien umbenennen, viele Dateien umbenennen, Massenumbenennung, Dateinamen ändern, Jahr an Dateinamen anhängen, Dateien nummerieren, bulk rename, batch rename, file renamer, title changer">
+<meta name="author" content="schelter87">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#2563eb">
+<link rel="canonical" href="https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/">
+<link rel="alternate" hreflang="de" href="https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/">
+<link rel="alternate" hreflang="en" href="https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Umbenenner / Title Changer">
+<meta property="og:title" content="Umbenenner – viele Dateien auf einmal umbenennen">
+<meta property="og:description" content="Jahr, Nummer oder eigenen Titel an viele Dateien anhängen – mit Vorschau, ohne Upload. Kostenlos und quelloffen.">
+<meta property="og:url" content="https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/">
+<meta property="og:image" content="https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // Farbmodus und Zoom vor dem ersten Zeichnen setzen (kein Aufblitzen)
+  try { const s = JSON.parse(localStorage.getItem('umbenenner-settings') || '{}');
+    if (s.theme) document.documentElement.dataset.theme = s.theme;
+    if (s.zoom) document.documentElement.style.setProperty('--z', s.zoom); } catch (e) {}
+</script>
+<script src="assets/rules.js"></script>
+<script src="assets/i18n.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Umbenenner",
+  "alternateName": "Title Changer",
+  "url": "https://schelter87.github.io/DE-Umbenenner-EN-Title-Changer/",
+  "description": "Kostenloser Datei-Umbenenner mit Vorschau: Jahr, Nummer, eigenen Titel oder Suchen & Ersetzen auf viele Dateien anwenden. Im Browser oder als portables Programm für Windows und Linux.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows, Linux, macOS (Browser)",
+  "browserRequirements": "Requires JavaScript. Direktes Umbenennen: Chrome oder Edge.",
+  "inLanguage": ["de", "en"],
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "license": "https://github.com/schelter87/DE-Umbenenner-EN-Title-Changer/blob/main/LICENSE",
+  "author": { "@type": "Person", "name": "schelter87", "url": "https://github.com/schelter87" },
+  "codeRepository": "https://github.com/schelter87/DE-Umbenenner-EN-Title-Changer"
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+<div class="wrap">
+  <header class="top-bar">
+    <a class="brand" href="./"><img src="icons/icon-192.png" alt=""><span data-i18n="brand">Umbenenner</span></a>
+    <div class="top-nav">
+      <fieldset class="switch" id="themeSwitch">
+        <legend data-i18n="theme">Farbmodus</legend>
+        <label><input type="radio" name="theme" value="auto"><span data-i18n="themeAuto">Auto</span></label>
+        <label><input type="radio" name="theme" value="light"><span data-i18n="themeLight">Hell</span></label>
+        <label><input type="radio" name="theme" value="dark"><span data-i18n="themeDark">Dunkel</span></label>
+        <label><input type="radio" name="theme" value="contrast"><span data-i18n="themeContrast">Kontrast</span></label>
+        <label><input type="radio" name="theme" value="contrast-dark"><span data-i18n="themeContrastDark">Kontrast dunkel</span></label>
+      </fieldset>
+      <div class="zoom" role="group" aria-labelledby="zoomLbl">
+        <span id="zoomLbl" class="sr-only" data-i18n="zoom">Schriftgröße</span>
+        <button type="button" id="zoomOut" data-i18n-aria="zoomOut" aria-label="Kleiner">A−</button>
+        <output id="zoomVal" aria-live="polite">100 %</output>
+        <button type="button" id="zoomIn" data-i18n-aria="zoomIn" aria-label="Größer">A+</button>
+      </div>
+      <fieldset class="switch" id="langSwitch">
+        <legend data-i18n="language">Sprache</legend>
+        <label><input type="radio" name="lang" value="de"><span lang="de">DE</span></label>
+        <label><input type="radio" name="lang" value="en"><span lang="en">EN</span></label>
+      </fieldset>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 data-i18n="title">Dateien umbenennen</h1>
+    <p class="sub" data-i18n="intro">Viele Dateien auf einmal umbenennen: Jahr, Nummer oder eigenen Titel ergänzen, Text ersetzen oder aufräumen. Du siehst vorher jeden neuen Namen und kannst jede Zeile auch von Hand ändern. Alles passiert auf deinem Gerät – nichts wird hochgeladen.</p>
+
+    <!-- 1. Dateien -->
+    <section class="card" aria-labelledby="h-src">
+      <h2 id="h-src"><span class="n" aria-hidden="true">1</span><span data-i18n="srcTitle">Dateien wählen</span></h2>
+      <div class="row">
+        <button type="button" class="btn pri" id="pickFolder" data-i18n="pickFolder">Ordner wählen</button>
+        <label class="btn" id="pickFilesLbl"><span data-i18n="pickFiles">Dateien wählen (nur Vorschau)</span><input type="file" id="pickFiles" multiple></label>
+        <label class="chk"><input type="checkbox" id="recursive"> <span data-i18n="recursive">Unterordner einbeziehen</span></label>
+      </div>
+      <div class="drop" id="drop" data-i18n="drop">… oder Dateien bzw. einen Ordner hierher ziehen</div>
+      <p class="note" id="modeNote" role="status"></p>
+      <div class="grid" style="margin-top:14px">
+        <div>
+          <label class="lbl" for="filter" data-i18n="filter">Nur diese Dateitypen</label>
+          <input type="text" id="filter" placeholder="mp4, mkv, jpg" data-i18n-ph="filterPh" autocomplete="off">
+          <p class="hint" data-i18n="filterHint">Leer = alle Dateien. Mehrere mit Komma trennen.</p>
+        </div>
+        <div>
+          <label class="lbl" for="sort" data-i18n="sort">Reihenfolge (für Nummern)</label>
+          <select id="sort">
+            <option value="name" data-i18n="sortName">Name A–Z</option>
+            <option value="name-desc" data-i18n="sortNameDesc">Name Z–A</option>
+            <option value="natural" data-i18n="sortNatural">Name, Zahlen natürlich (2 vor 10)</option>
+            <option value="date" data-i18n="sortDate">Änderungsdatum, älteste zuerst</option>
+            <option value="date-desc" data-i18n="sortDateDesc">Änderungsdatum, neueste zuerst</option>
+            <option value="size" data-i18n="sortSize">Größe, kleinste zuerst</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Regeln -->
+    <section class="card" aria-labelledby="h-rules">
+      <h2 id="h-rules"><span class="n" aria-hidden="true">2</span><span data-i18n="rulesTitle">Neuen Namen festlegen</span></h2>
+      <div class="row" style="margin-bottom:14px">
+        <label class="lbl" for="preset" style="margin:0" data-i18n="preset">Schnellstart:</label>
+        <select id="preset" style="width:auto">
+          <option value="" data-i18n="presetNone">– Vorlage wählen –</option>
+          <option value="clean" data-i18n="presetClean">Aufräumen (Zahlen am Ende, Unterstriche, Doppeltes)</option>
+          <option value="number" data-i18n="presetNumber">Durchnummerieren: 01 - Name</option>
+          <option value="yearFront" data-i18n="presetYearFront">Jahr vorne: 2012 - Name</option>
+          <option value="yearBack" data-i18n="presetYearBack">Jahr hinten: Name (2012)</option>
+          <option value="date" data-i18n="presetDate">Datum vorne: 2024-05-01 Name</option>
+        </select>
+        <button type="button" class="btn sm" id="resetRules" data-i18n="resetRules">Regeln zurücksetzen</button>
+      </div>
+
+      <div class="box">
+        <label class="lbl" for="template" data-i18n="template">Aufbau des neuen Namens</label>
+        <input type="text" id="template" value="{name}" autocomplete="off" spellcheck="false" aria-describedby="tplHint">
+        <div class="tokens" id="tokens" role="group" data-i18n-aria="tokensAria" aria-label="Platzhalter einfügen"></div>
+        <p class="hint" id="tplHint" data-i18n="tplHint">Klicke auf einen Platzhalter, um ihn einzufügen. Alles andere wird genau so übernommen, z. B. „{jahr} - James Bond - {name}“. Die Dateiendung bleibt immer erhalten.</p>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <fieldset class="box">
+          <legend data-i18n="nrTitle">Nummer {nr}</legend>
+          <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+            <div><label class="lbl" for="nrStart" data-i18n="nrStart">Start</label><input type="number" id="nrStart" value="1"></div>
+            <div><label class="lbl" for="nrStep" data-i18n="nrStep">Schritt</label><input type="number" id="nrStep" value="1"></div>
+            <div><label class="lbl" for="nrPad" data-i18n="nrPad">Stellen</label><input type="number" id="nrPad" value="2" min="1" max="9"></div>
+          </div>
+        </fieldset>
+        <fieldset class="box">
+          <legend data-i18n="yearTitle">Jahr {jahr}</legend>
+          <select id="yearMode" aria-labelledby="yearModeLbl">
+            <option value="name" data-i18n="yearName">aus dem Dateinamen (z. B. „Urlaub 2023“)</option>
+            <option value="date" data-i18n="yearDate">aus dem Änderungsdatum der Datei</option>
+            <option value="fixed" data-i18n="yearFixedOpt">fest eingeben</option>
+          </select>
+          <span id="yearModeLbl" class="sr-only" data-i18n="yearTitle">Jahr {jahr}</span>
+          <input type="text" id="yearFixed" inputmode="numeric" style="margin-top:8px" placeholder="2024" data-i18n-aria="yearFixed" aria-label="Festes Jahr" hidden>
+          <p class="hint" data-i18n="yearHint">Für unterschiedliche Jahre je Datei: Spalte „Neuer Name“ von Hand ändern oder „Liste einfügen“.</p>
+        </fieldset>
+        <fieldset class="box">
+          <legend data-i18n="caseTitle">Schreibweise</legend>
+          <label class="lbl" for="caseMode" data-i18n="caseName">Name</label>
+          <select id="caseMode">
+            <option value="keep" data-i18n="caseKeep">unverändert</option>
+            <option value="title" data-i18n="caseTitleOpt">Jedes Wort Groß</option>
+            <option value="sentence" data-i18n="caseSentence">Nur erster Buchstabe groß</option>
+            <option value="lower" data-i18n="caseLower">alles klein</option>
+            <option value="upper" data-i18n="caseUpper">ALLES GROSS</option>
+          </select>
+          <label class="lbl" for="extCase" style="margin-top:8px" data-i18n="extCase">Endung</label>
+          <select id="extCase">
+            <option value="keep" data-i18n="caseKeep">unverändert</option>
+            <option value="lower" data-i18n="extLower">klein (.jpg)</option>
+            <option value="upper" data-i18n="extUpper">groß (.JPG)</option>
+          </select>
+        </fieldset>
+      </div>
+
+      <fieldset class="box" style="margin-top:14px">
+        <legend data-i18n="cleanTitle">Aufräumen</legend>
+        <div class="row" style="gap:0 22px">
+          <label class="chk"><input type="checkbox" id="dupStart"> <span data-i18n="dupStart">Doppelten Anfang entfernen („A-A - Titel“ → „A - Titel“)</span></label>
+          <label class="chk"><input type="checkbox" id="cutNumbers"> <span data-i18n="cutNumbers">Lange Zahlen am Ende entfernen („Titel-0323082276“)</span></label>
+          <label class="chk"><input type="checkbox" id="cutBrackets"> <span data-i18n="cutBrackets">Text in Klammern entfernen</span></label>
+          <label class="chk"><input type="checkbox" id="underscores"> <span data-i18n="underscores">_ und . durch Leerzeichen ersetzen</span></label>
+          <label class="chk"><input type="checkbox" id="tidy" checked> <span data-i18n="tidy">Doppelte Leerzeichen und Striche am Rand entfernen</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="box" style="margin-top:14px">
+        <legend data-i18n="replaceTitle">Suchen und Ersetzen</legend>
+        <div id="replaceList"></div>
+        <button type="button" class="btn sm" id="addReplace" data-i18n="addReplace">+ Weitere Ersetzung</button>
+        <p class="hint" id="regexError" role="alert"></p>
+      </fieldset>
+    </section>
+
+    <!-- 3. Vorschau -->
+    <section class="card" aria-labelledby="h-prev">
+      <h2 id="h-prev"><span class="n" aria-hidden="true">3</span><span data-i18n="prevTitle">Vorschau und Umbenennen</span></h2>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="toolbar no-print">
+        <button type="button" class="btn pri" id="doRename" data-i18n="doRename">Jetzt umbenennen</button>
+        <button type="button" class="btn" id="undo" data-i18n="undo" hidden>Rückgängig</button>
+        <span class="sp"></span>
+        <button type="button" class="btn sm" id="pasteList" data-i18n="pasteList">Liste einfügen</button>
+        <label class="btn sm"><span data-i18n="importCsv">CSV laden</span><input type="file" id="importCsv" accept=".csv,.txt,text/csv,text/plain"></label>
+        <button type="button" class="btn sm" id="exportCsv" data-i18n="exportCsv">CSV speichern</button>
+        <button type="button" class="btn sm" id="scriptPs" data-i18n="scriptPs">Skript Windows (.ps1)</button>
+        <button type="button" class="btn sm" id="scriptSh" data-i18n="scriptSh">Skript Linux/Mac (.sh)</button>
+        <button type="button" class="btn sm" id="clearManual" data-i18n="clearManual">Handänderungen verwerfen</button>
+      </div>
+      <div class="progress" id="progress" hidden><i></i></div>
+      <p class="note" id="msg" role="status" hidden></p>
+      <div class="tbl-wrap">
+        <table id="tbl">
+          <caption class="sr-only" data-i18n="tblCaption">Vorschau: alter und neuer Dateiname</caption>
+          <thead>
+            <tr>
+              <th class="c-chk" scope="col"><input type="checkbox" id="checkAll" checked data-i18n-aria="checkAll" aria-label="Alle auswählen"></th>
+              <th scope="col">#</th>
+              <th scope="col" data-i18n="colOld">Bisheriger Name</th>
+              <th scope="col" data-i18n="colNew">Neuer Name (änderbar)</th>
+              <th scope="col" data-i18n="colStatus">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="empty" id="empty" data-i18n="empty">Noch keine Dateien. Wähle oben einen Ordner oder ziehe Dateien hierher.</p>
+      </div>
+      <p class="hint" data-i18n="keysHint">Tipp: In der Spalte „Neuer Name“ springst du mit ↑ ↓ oder Enter zur nächsten Zeile, Esc setzt die Zeile zurück.</p>
+    </section>
+
+    <!-- Hilfe -->
+    <section class="card" aria-labelledby="h-help" id="help">
+      <h2 id="h-help" data-i18n="helpTitle">Hilfe</h2>
+      <div id="helpBody"></div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <p><span data-i18n="footer">Kostenlos und quelloffen (MIT-Lizenz) · von</span> <a href="https://github.com/schelter87">schelter87</a> · <a href="https://github.com/schelter87/DE-Umbenenner-EN-Title-Changer" data-i18n="source">Quellcode auf GitHub</a> · <a href="https://github.com/schelter87/DE-Umbenenner-EN-Title-Changer/releases/latest" data-i18n="download">Programm herunterladen</a> · <a href="https://github.com/schelter87/DE-Umbenenner-EN-Title-Changer/issues/new" data-i18n="feedback">Fehler melden</a></p>
+  <p id="version"></p>
+</footer>
+
+<!-- Liste einfügen -->
+<dialog id="dlgPaste" aria-labelledby="dlgPasteH">
+  <form method="dialog">
+    <div class="dlg-head"><h2 id="dlgPasteH" data-i18n="pasteTitle">Neue Namen als Liste einfügen</h2><button class="dlg-x" value="cancel" data-i18n-aria="close" aria-label="Schließen">×</button></div>
+    <div class="dlg-body">
+      <p class="hint" style="margin-top:0" data-i18n="pasteHint">Eine Zeile pro Datei, in der Reihenfolge der Vorschau (nur angehakte Zeilen). Ohne Dateiendung – die bleibt erhalten. Leere Zeile = Datei unverändert lassen.</p>
+      <label class="sr-only" for="pasteText" data-i18n="pasteTitle">Neue Namen als Liste einfügen</label>
+      <textarea id="pasteText" rows="12" spellcheck="false"></textarea>
+      <label class="chk"><input type="checkbox" id="pasteAsName"> <span data-i18n="pasteAsName">Als {name} verwenden (Aufbau oben bleibt aktiv)</span></label>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel" data-i18n="cancel">Abbrechen</button>
+      <button class="btn pri" value="ok" id="pasteOk" data-i18n="apply">Übernehmen</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Bestätigen -->
+<dialog id="dlgConfirm" aria-labelledby="dlgConfirmH">
+  <form method="dialog">
+    <div class="dlg-head"><h2 id="dlgConfirmH" data-i18n="confirmTitle">Umbenennen?</h2><button class="dlg-x" value="cancel" data-i18n-aria="close" aria-label="Schließen">×</button></div>
+    <div class="dlg-body">
+      <p id="confirmText" style="margin-top:0"></p>
+      <ul class="dlg-list" id="confirmList"></ul>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn" value="cancel" data-i18n="cancel">Abbrechen</button>
+      <button class="btn pri" value="ok" data-i18n="doRename">Jetzt umbenennen</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
